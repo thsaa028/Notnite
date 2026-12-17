@@ -65,7 +65,7 @@
   <div id="server-screen" class="screen hidden">
     <div class="panel">
       <h2>Multiplayer</h2>
-      <p class="menu-help">Enter the address of a NotFortnite server.<br>Example: <code>ws://192.168.1.50:8081</code></p>
+      <p class="menu-help">Connect to the suggested server, or enter another address.<br>Example: <code>ws://192.168.1.50:8081</code></p>
       <input id="server-url" type="text" placeholder="ws://host:8081" autocomplete="off">
       <button id="server-connect-btn" class="big-btn">Connect</button>
       <button id="server-back-btn" class="big-btn secondary">Back</button>
@@ -184,8 +184,8 @@
     if ('serviceWorker' in navigator &&
         location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
       const hadController = !!navigator.serviceWorker.controller;
-      navigator.serviceWorker.register('/notfortnite/sw.js', {
-        scope: '/notfortnite/',
+      navigator.serviceWorker.register('sw.js', {
+        scope: './',
         updateViaCache: 'none'
       }).then(reg => {
         if (reg.waiting && hadController) {

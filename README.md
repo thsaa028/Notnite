@@ -1,5 +1,22 @@
 # NotFortnite
 
+## Deploy on Cloudflare (dashboard only)
+
+The Worker serves the game and runs online matches in Durable Objects.
+
+1. In the Cloudflare dashboard open **Workers & Pages → Create** and import this GitHub repository.
+2. Project name: `notfortnite` (must match `name` in `wrangler.jsonc`).
+3. Build command: `npm run build:cf`
+4. Deploy command: `npx wrangler@4 deploy`
+5. Deploy. No environment variables or secrets are needed.
+6. Open the `workers.dev` address, choose **Multiplayer → Connect**.
+
+**Rooms:** everyone joins the `public` room by default. Add `?room=friends1` to the page address for a separate match (letters, digits, `_`, `-`). If the server box shows an old address, clear it and reload.
+
+**Behavior difference:** when the last player disconnects, the room's match is discarded (the Node server keeps simulating bots).
+
+**Free plan:** uses a SQLite-backed Durable Object. Daily limits apply while matches run; check the usage graphs in the dashboard.
+
 A browser-based battle royale inspired by Fortnite. Third-person, mobile/tablet-first,
 playable solo against CPU opponents or online against other humans on a private server.
 

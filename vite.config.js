@@ -5,12 +5,14 @@ import path from 'path';
 const buildTime = new Date().toISOString();
 
 export default defineConfig({
-  base: '/notfortnite/',
+  // Cloudflare serves from the root; GitHub Pages and dev keep /notfortnite/.
+  base: process.env.CF_BUILD ? '/' : '/notfortnite/',
   resolve: {
     // keep a single copy of three when importing three/addons
     dedupe: ['three'],
   },
   define: {
+    __CF_BUILD__: JSON.stringify(!!process.env.CF_BUILD),
     __BUILD_TIME__: JSON.stringify(buildTime),
   },
   plugins: [
